@@ -1,0 +1,71 @@
+﻿@model IEnumerable<Library_system.Models.Loan>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1><b>Loans</b></h1>
+
+<div class="container mt-3 mb-3">
+    <div class="row">
+        <div class="col">
+            <form method="get" asp-action="Search" asp-controller="Loans">
+                <input type="text" name="searchTerm" class="form-control" placeholder="Search by Title or Patron Name..." />
+                <button type="submit" class="btn btn-primary mt-2">Search</button>
+            </form>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col">
+            <a class="btn btn-outline-primary" asp-controller="Loans" asp-action="FilterByStatus" asp-route-status="Active">Active</a>
+            <a class="btn btn-outline-warning" asp-controller="Loans" asp-action="FilterByStatus" asp-route-status="Overdue">Overdue</a>
+            <a class="btn btn-outline-success" asp-controller="Loans" asp-action="FilterByStatus" asp-route-status="Returned">Returned</a>
+        </div>
+    </div>
+</div>
+
+
+<p>
+    <a asp-action="LoanBook">Create Loan</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Book.Title)</th>
+            <th>@Html.DisplayNameFor(model => model.Patron.Name)</th>
+            <th>@Html.DisplayNameFor(model => model.LoanDate)</th>
+            <th>@Html.DisplayNameFor(model => model.DueDate)</th>
+            <th>@Html.DisplayNameFor(model => model.ReturnDate)</th>
+            <th>@Html.DisplayNameFor(model => model.LateFee)</th>
+            <th>@Html.DisplayNameFor(model => model.LoanStatus)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Book?.Title</td>
+                <td>@item.Patron?.Name</td>
+                <td>@item.LoanDate</td>
+                <td>@item.DueDate</td>
+                <td>@item.ReturnDate</td>
+                <td>@item.LateFee</td>
+                <td>@item.LoanStatus</td>
+                <td>
+                    @if (User.Identity.IsAuthenticated && (User.IsInRole("Admin") || User.IsInRole("Librarian")))
+                    {
+                        <a class="btn btn-warning" asp-action="Edit" asp-route-id="@item.LoanId">Edit</a>
+                    }
+                    |
+                    <a class="btn btn-info" asp-action="Details" asp-route-id="@item.LoanId">Details</a> |
+                    @if (User.Identity.IsAuthenticated && (User.IsInRole("Admin") || User.IsInRole("Librarian")))
+                    {
+                        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.LoanId">Delete</a>
+                    }
+                    
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

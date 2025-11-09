@@ -1,0 +1,73 @@
+﻿@model Library_system.Models.Loan
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Loan</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="LoanId" />
+            <div class="form-group">
+                <label asp-for="BookId" class="control-label"></label>
+                <input asp-for="BookId" class="form-control" />
+                <span asp-validation-for="BookId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PatronId" class="control-label"></label>
+                <input asp-for="PatronId" class="form-control" />
+                <span asp-validation-for="PatronId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LoanDate" class="control-label"></label>
+                <input asp-for="LoanDate" class="form-control" />
+                <span asp-validation-for="LoanDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DueDate" class="control-label"></label>
+                <input asp-for="DueDate" class="form-control" />
+                <span asp-validation-for="DueDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ReturnDate" class="control-label"></label>
+                <input asp-for="ReturnDate" class="form-control" />
+                <span asp-validation-for="ReturnDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LateFee" class="control-label"></label>
+                <input asp-for="LateFee" class="form-control" />
+                <span asp-validation-for="LateFee" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LoanStatus" class="control-label">Loan Status</label>
+                <select asp-for="LoanStatus" class="form-control">
+                    <option value="Active">Active</option>
+                    <option value="Returned">Returned</option>
+                    <option value="Overdue">Overdue</option>
+                    <option value="Invalid">Invalid</option>
+                </select>
+                <span asp-validation-for="LoanStatus" class="text-danger"></span>
+            </div>
+
+            <p class="text-muted">
+                <strong>Note:</strong> Changing the status to "Returned" or "Overdue" will mark the book as returned. Late fees will be calculated automatically if the return is overdue.
+            </p>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

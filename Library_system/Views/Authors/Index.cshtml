@@ -1,0 +1,71 @@
+﻿@model IEnumerable<Library_system.Models.Author>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1><b>Authors</b></h1>
+
+<div class="container mt-3 mb-3">
+    <div class="row">
+        <div class="col">
+            <form method="post" asp-controller="Authors" asp-action="Search">
+                <input class="form-control" type="text" name="query" required placeholder="Search Author by ID or Name" />
+                <button type="submit" class="btn btn-primary mt-2">Search</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<p>
+    @if (User.Identity.IsAuthenticated && User.IsInRole("Librarian"))
+    {
+        <a asp-action="Create">Create New</a>
+    }
+    
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Image)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Biography)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                <img src="@Html.DisplayFor(modelItem => item.Image)" width="100" height="100" />
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Biography)
+            </td>
+            <td>
+                    @if (User.Identity.IsAuthenticated && User.IsInRole("Librarian"))
+                    {
+                        <a class="btn btn-warning" asp-action="Edit" asp-route-id="@item.AuthorId">Edit</a>
+                    }
+                |
+                <a class="btn btn-info" asp-action="Details" asp-route-id="@item.AuthorId">Details</a> |
+                    @if (User.Identity.IsAuthenticated && User.IsInRole("Librarian"))
+                    {
+                        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.AuthorId">Delete</a>
+                    }
+               
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

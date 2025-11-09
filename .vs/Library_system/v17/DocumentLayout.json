@@ -1,0 +1,70 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\admin\\OneDrive\\Pictures\\KTLT\\Library_system\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{FA2D2B0E-9B1E-4C0E-A834-2A40263D72C9}|Library_system\\Library_system.csproj|c:\\users\\admin\\onedrive\\pictures\\ktlt\\library_system\\library_system\\controllers\\bookscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FA2D2B0E-9B1E-4C0E-A834-2A40263D72C9}|Library_system\\Library_system.csproj|solutionrelative:library_system\\controllers\\bookscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FA2D2B0E-9B1E-4C0E-A834-2A40263D72C9}|Library_system\\Library_system.csproj|c:\\users\\admin\\onedrive\\pictures\\ktlt\\library_system\\library_system\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FA2D2B0E-9B1E-4C0E-A834-2A40263D72C9}|Library_system\\Library_system.csproj|solutionrelative:library_system\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FA2D2B0E-9B1E-4C0E-A834-2A40263D72C9}|Library_system\\Library_system.csproj|c:\\users\\admin\\onedrive\\pictures\\ktlt\\library_system\\library_system\\models\\patron.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FA2D2B0E-9B1E-4C0E-A834-2A40263D72C9}|Library_system\\Library_system.csproj|solutionrelative:library_system\\models\\patron.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "BooksController.cs",
+              "DocumentMoniker": "C:\\Users\\admin\\OneDrive\\Pictures\\KTLT\\Library_system\\Library_system\\Controllers\\BooksController.cs",
+              "RelativeDocumentMoniker": "Library_system\\Controllers\\BooksController.cs",
+              "ToolTip": "C:\\Users\\admin\\OneDrive\\Pictures\\KTLT\\Library_system\\Library_system\\Controllers\\BooksController.cs",
+              "RelativeToolTip": "Library_system\\Controllers\\BooksController.cs",
+              "ViewState": "AQIAAFwAAAAAAAAAAAAswFkAAAAnAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-03T00:58:44.635Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\admin\\OneDrive\\Pictures\\KTLT\\Library_system\\Library_system\\Models\\User.cs",
+              "RelativeDocumentMoniker": "Library_system\\Models\\User.cs",
+              "ToolTip": "C:\\Users\\admin\\OneDrive\\Pictures\\KTLT\\Library_system\\Library_system\\Models\\User.cs",
+              "RelativeToolTip": "Library_system\\Models\\User.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAQAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-30T11:29:09.296Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Patron.cs",
+              "DocumentMoniker": "C:\\Users\\admin\\OneDrive\\Pictures\\KTLT\\Library_system\\Library_system\\Models\\Patron.cs",
+              "RelativeDocumentMoniker": "Library_system\\Models\\Patron.cs",
+              "ToolTip": "C:\\Users\\admin\\OneDrive\\Pictures\\KTLT\\Library_system\\Library_system\\Models\\Patron.cs",
+              "RelativeToolTip": "Library_system\\Models\\Patron.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAQAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-30T10:43:43.886Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

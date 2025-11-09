@@ -1,0 +1,87 @@
+﻿@model Library_system.Models.Loan
+
+@{
+    ViewData["Title"] = "Loan Book";
+}
+
+<h1>Loan Book</h1>
+
+<form asp-action="LoanBook" method="post">
+    <div class="form-group">
+        <label asp-for="BookId" class="control-label">Book</label>
+        <input id="book-search" type="text" class="form-control" placeholder="Search for a book.." />
+        <select asp-for="BookId" class="form-control" id="book-dropdown" asp-items="@(ViewData["Books"] as IEnumerable<SelectListItem>)">
+            <option value="">-- Select a Book --</option>
+        </select>
+        <span asp-validation-for="BookId" class="text-danger"></span>
+    </div>
+
+
+    <div class="form-group">
+        <label asp-for="PatronId" class="control-label">Patron</label>
+        <input id="patron-search" type="text" class="form-control" placeholder="Search for a patron...." />
+        <select asp-for="PatronId" class="form-control" id="patron-dropdown" asp-items="@(ViewData["Patrons"] as IEnumerable<SelectListItem>)">
+            <option value="">-- Select a Patron --</option>
+        </select>
+        <span asp-validation-for="PatronId" class="text-danger"></span>
+    </div>
+
+
+
+    <div class="form-group">
+        <label asp-for="LoanStatus" class="control-label">Loan Status</label>
+        <select asp-for="LoanStatus" class="form-control">
+            <option value="Active">Active</option>
+            <option value="Returned">Returned</option>
+            <option value="Overdue">Overdue</option>
+        </select>
+        <span asp-validation-for="LoanStatus" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <input type="submit" value="Loan Book" class="btn btn-primary" />
+    </div>
+</form>
+
+<div>
+    <a asp-action="Index">Back to Loan List</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Book search functionality
+            $("#book-search").on("input", function () {
+                const searchTerm = $(this).val();
+                if (searchTerm.length > 2) {
+                    $.getJSON('/Loans/FilterBooks', { searchTerm: searchTerm }, function (data) {
+                        const bookDropdown = $("#book-dropdown");
+                        bookDropdown.empty().append('<option value="">-- Select a Book --</option>');
+                        $.each(data, function (index, book) {
+                            bookDropdown.append(`<option value="${book.bookId}">${book.title}</option>`);
+                        });
+                    });
+                }
+            });
+
+            // Patron search functionality
+            $("#patron-search").on("input", function () {
+                const searchTerm = $(this).val();
+                if (searchTerm.length > 2) {
+                    $.getJSON('/Loans/FilterPatrons', { searchTerm: searchTerm }, function (data) {
+                        const patronDropdown = $("#patron-dropdown");
+                        patronDropdown.empty().append('<option value="">-- Select a Patron --</option>');
+                        $.each(data, function (index, patron) {
+                            patronDropdown.append(`<option value="${patron.patronId}">${patron.name}</option>`);
+                        });
+                    });
+                }
+            });
+        });
+    </script>
+}

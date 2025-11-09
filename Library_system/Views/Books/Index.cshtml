@@ -1,0 +1,103 @@
+﻿@model IEnumerable<Library_system.Models.Book>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1><b>Books</b></h1>
+
+<div class="container mt-3 mb-3">
+    <div class="row">
+        <div class="col">
+            <form method="post" asp-controller="Books" asp-action="Search">
+                <input class="form-control" type="search" name="name" required placeholder="Search by book name" />
+            </form>
+        </div>
+        <div class="col">
+            <a class="btn btn-outline-danger" asp-controller="Books" asp-action="SortYearAsc">Year ASC</a>
+            <a class="btn btn-outline-success" asp-controller="Books" asp-action="SortYearDesc">Year DESC</a>
+        </div>
+    </div>
+</div>
+
+<p>
+    @if (User.Identity.IsAuthenticated && User.IsInRole("Librarian"))
+    {
+        <a asp-action="Create">Create New</a>
+    }
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Image)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Genre)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PublicationYear)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ISBN)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AuthorId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsEbook)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FileLink)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+            <td>
+                <img src="@Html.DisplayFor(modelItem => item.Image)" width="100" height="100" />
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Genre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PublicationYear)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ISBN)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AuthorId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsEbook)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FileLink)
+            </td>
+            <td>
+                    @if (User.Identity.IsAuthenticated && User.IsInRole("Librarian"))
+                    {
+                       <a class="btn btn-warning" asp-action="Edit" asp-route-id="@item.BookId">Edit</a> 
+
+                    }
+                |
+                <a class="btn btn-info" asp-action="Details" asp-route-id="@item.BookId">Details</a> |
+                
+                @if (User.Identity.IsAuthenticated && User.IsInRole("Librarian"))
+                   {
+                    <a class="btn btn-danger btn1" asp-action="Delete" asp-route-id="@item.BookId">Delete</a>
+                   }
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
